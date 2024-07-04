@@ -124,11 +124,16 @@ Audacity offers extensive modifications. Spleeter allows model training for fine
 
 The Table I displays the measurements for the time it takes for each approach to conclude across all samples. The table is obtained from multiple experiments to ensure the recordings are reproducible. It should be noted that some of these tools need to be tested more than once as first recordings tend to be exaggerated at times. Also, the measurements only take into account the processing itself. It neither considers sample load nor file storage.
 
-![image](https://github.com/EngrIbrahimAdnan/VocalExtraction-Evaluation/assets/123921774/e37795f2-5f0b-4239-870d-577cf4ad97bd)
-
+<p align="center">
+  <img src="https://github.com/EngrIbrahimAdnan/VocalExtraction-Evaluation/assets/123921774/e37795f2-5f0b-4239-870d-577cf4ad97bd" />
+</p>
 
 ## IV. Conclusion
-The documentation discusses four different approaches to dissecting a song into vocal and musical components: Librosa, Spleeter, Audacity, and VocalRemover. Spleeter is found to be the preeminent across all other approaches discussed.
+The paper discusses four different approaches to dissecting a song into a vocal and musical component. Those approaches are: Librosa library, Spleeter library, Audacity, and VocalRemover.
+
+Each approach is successfully executed as per the documentation, with the exception of librosa’s write function due to version incompatibility. In spite of the variety of bugs faced, all approaches are rectified, leading to a data compilation. Therefore, despite the process being comprehensive in nature, the objective of assembling the dissected vocal and musical components across all samples under each approach is accomplished. 
+
+To sufficiently rank the approaches, they are assessed in a total of three categories: Extraction performance, technicality, and fine-tuning. As a result of the assessment, Spleeter is found to be the preeminent across all other approaches discussed.
 
 # REFERENCES
 1. Oppenheim, A., & Schafer, R. (2010). “Discrete-Time Signal Processing (3rd ed.)”, p.1. Pearson education.
