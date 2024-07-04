@@ -1,3 +1,7 @@
+
+![image](https://github.com/EngrIbrahimAdnan/VocalExtraction-Evaluation/assets/123921774/438c5ddc-6dd5-478a-8b3a-a029db2b7651)
+
+
 ## Overview
 Signal processing is prevalent across different platforms. Its application ranges from scientific fields, such as medicine, to entertainment. The field of vocal extraction is becoming increasingly relevant. This documentation examines four different methods in terms of extraction performance, technicality, and fine-tuning. The four methods are: Librosa, Spleeter, Audacity, and VocalRemover. Upon rigorous evaluation, Spleeter is found to be the most efficient tool for vocal and music extraction.
 
@@ -73,8 +77,21 @@ $$os.system(command)$$
 where command corresponds to the same one used in the shell.
 
 ### C. Audacity
-The software is a general audio editor that allows the visualization of audio.
-![image](https://github.com/EngrIbrahimAdnan/VocalExtraction-Evaluation/assets/123921774/0fc5ae95-4c51-4ca9-90f5-cd6903ee863d)
+The software is a general audio editor that allows the visualization of audio [10]. In spite of that, as it contains a built-in extraction function, it is investigated as an approach. 
+
+The interface is presented in figure 1. Since the software does not have an automatic plugin to separate the two components, it is done manually by first duplicating the sample of interest, followed by the filtering mechanism. The sample is loaded by a simple drag and drop. 
+
+Under ‘Effect’ from the panel, the built-in function vocal reduction and isolation is found as shown in figure 1. This is the main extraction function used for both sample duplicates to achieve the desired components [11]. 
+
+Although many options are listed, the ones used for vocal and music extraction are Isolate Vocals and Remover Vocals: to mono, respectively.
+
+The parameters vary across sample format. Typically, optimal output is when the low cutoff frequency is small while the high cutoff frequency is larger than 10kHz. Unlike Spleeter, Audacity enforces manual tuning of the extraction tool. However, it does offer a range of other audio functions such as amplification and signal subtraction.
+
+Upon applying the extraction, each component can be listened to with the solo option on the left-hand side of the interface. Clicking on it automatically mutes the other audio and vice versa. 
+
+Each component is saved with the export option under file from the panel. 
+
+![image](https://github.com/EngrIbrahimAdnan/VocalExtraction-Evaluation/assets/123921774/cddd1623-643c-4338-b43c-5ad50cb323f2)
 
 #### Approach
 1. **Load Sample:**
@@ -87,12 +104,14 @@ The software is a general audio editor that allows the visualization of audio.
    Export each component using the export option.
 
 ### D. VocalRemover
-The online application utilizes the support of artificial intelligence to segregate the vocal and instrumental components apart.
+The online application utilizes the support of artificial intelligence to segregate the vocal and instrumental components apart [12]. It is similar to spleeter in terms of simplicity, where the tool does everything upon selection. In addition, a constructed GUI (graphical user interface) makes it very easy to navigate through files.
+
+The main con of this approach is its usage limitation, as it can only be used once every couple of hours.
 
 ## III. Results
 The sections are split into three. Each section examines one of the three parameters: Extraction performance, technicality, and fine-tuning. They are assessed as such across all samples.
 
-Three songs are examined: "Photograph" by Ed Sheeran, "Yakuza - Baka Mitai (ばかみたい)", and "道" by Chicken Garlic Steak.
+Three songs are examined: "Photograph" by Ed Sheeran, "Yakuza - Baka Mitai (ばかみたい)", and "道" by Chicken Garlic Steak [13]-[15].
 
 ### A. Extraction Performance
 Librosa shows moderate performance with noticeable component bleed. Audacity performs better in filtering vocals but introduces noise. Spleeter and VocalRemover are more effective, but VocalRemover has usage limitations. Spleeter is superior in extraction performance.
@@ -102,6 +121,8 @@ Librosa requires multiple functions. Audacity needs parameter adjustments. Splee
 
 ### C. Fine-Tuning
 Audacity offers extensive modifications. Spleeter allows model training for fine-tuning.
+
+The Table I displays the measurements for the time it takes for each approach to conclude across all samples. The table is obtained from multiple experiments to ensure the recordings are reproducible. It should be noted that some of these tools need to be tested more than once as first recordings tend to be exaggerated at times. Also, the measurements only take into account the processing itself. It neither considers sample load nor file storage.
 
 ![image](https://github.com/EngrIbrahimAdnan/VocalExtraction-Evaluation/assets/123921774/e37795f2-5f0b-4239-870d-577cf4ad97bd)
 
